@@ -4,12 +4,15 @@ import { useParams } from "next/navigation";
 import { MypageShowResponse } from "@/app/api/mypage/[id]/route";
 import { useFetch } from "@/app/_hooks/useFetch";
 import Image from "next/image";
+import { Heading } from "@/app/_components/Heading";
+import { PostsSectionTitle } from "@/app/_components/PostsSectionTitle";
 import { Rating } from "@/app/posts/[id]/_components/Rating";
 import { PostChildSection } from "@/app/posts/[id]/_components/PostChildren";
 import { FeatureList } from "@/app/posts/[id]/_components/FeatureList";
 import { UserAvatar } from "@/app/_components/UserAvatar";
 import { EditPostButton } from "@/app/_components/EditPostButton";
 import { DeletePostButton } from "@/app/_components/DeletePostButton";
+import { PostVisitedDate } from "@/app/_components/PostVisitedDate";
 import { PostImages } from "@/app/posts/[id]/_components/PostImages";
 import { FEATURE_CATEGORY_ID } from "@/app/_constants/featureCategoryId";
 
@@ -54,7 +57,7 @@ export default function DetailPostPage() {
             </div>
           </div>
           <div className="grid gap-8">
-            <h3 className="text-3xl font-medium">{post.shop.name}</h3>
+            <Heading level={3} className="text-3xl font-medium">{post.shop.name}</Heading>
             <div className="postVote flex items-center justify-end flex-row-reverse gap-4 posts-detail-section-bg p-5 rounded-3xl">
               <div className="grid">
                 <p className="text-base font-medium posts-recommend-text">オススメ度</p>
@@ -74,7 +77,7 @@ export default function DetailPostPage() {
               </div>
             </div>
             <div className="postChildren">
-              <p className="posts-section-text font-medium text-base mb-4">子供の人数・年齢層</p>
+              <PostsSectionTitle text={"子供の人数・年齢層"} />
               <div className="grid gap-3">
                 <PostChildSection
                   postChildren={post.postChildren}
@@ -84,7 +87,7 @@ export default function DetailPostPage() {
             </div>
             { mealFeatures.length > 0 && (
               <div className="postMeal">
-                <p className="posts-section-text font-medium text-base mb-4">お食事</p>
+              <PostsSectionTitle text={"お食事"} />
                 <div className="grid grid-cols-2 gap-3">
                   <FeatureList
                     features={post.postFeatures}
@@ -95,7 +98,7 @@ export default function DetailPostPage() {
             )}
             { facilityFeatures.length > 0 && (
               <div className="postFacility">
-                <p className="posts-section-text font-medium text-base mb-4">設備</p>
+                <PostsSectionTitle text={"設備"} />
                 <div className="grid grid-cols-2 gap-3">
                   <FeatureList
                     features={post.postFeatures}
@@ -106,7 +109,7 @@ export default function DetailPostPage() {
             )}
             {post.comment.trim() !== "" && (
               <div className="postComment">
-                <p className="posts-section-text font-medium text-base mb-4">コメント</p>
+                <PostsSectionTitle text={"コメント"} />
                 <p className="posts-bg-primary p-6 rounded-2xl text-primary text-sm font-medium min-h-28">{ post.comment }</p>
               </div>
             )}
@@ -122,7 +125,7 @@ export default function DetailPostPage() {
               )}
             </div>
             <div className="postTime">
-              <p className="posts-section-text font-medium text-sm text-right">来店日：{ new Date(post.visitedDate).toLocaleDateString("ja-JP", { year: "numeric", month: "numeric", day: "numeric" })}</p>
+              <PostVisitedDate visitedDate={post.visitedDate} />
             </div>
           </div>
         </div>
