@@ -11,7 +11,7 @@ import { PostChildSection } from "@/app/posts/[id]/_components/PostChildren";
 import { FeatureList } from "@/app/posts/[id]/_components/FeatureList";
 import { UserAvatar } from "@/app/_components/UserAvatar";
 import { EditPostButton } from "@/app/_components/EditPostButton";
-import { DeletePostButton } from "@/app/_components/DeletePostButton";
+import { DeletePostButton } from "@/app/mypage/[id]/_components/DeletePostButton";
 import { PostVisitedDate } from "@/app/_components/PostVisitedDate";
 import { PostImages } from "@/app/posts/[id]/_components/PostImages";
 import { FEATURE_CATEGORY_ID } from "@/app/_constants/featureCategoryId";

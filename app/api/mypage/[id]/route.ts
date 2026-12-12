@@ -50,7 +50,6 @@ export const GET = async (
   { params }: { params: Promise<{ id: string }> },
 
 ) => {
-  const { id } = await params
 
   //tokenの確認
   const { user, error } = await getAuthUser(request);
@@ -63,7 +62,11 @@ export const GET = async (
     return NextResponse.json( { message: "ログインが必要です" }, { status: 401 })
   }
 
+  // 認証後にIDをしゅとく
+  const { id } = await params
+
   try {
+    // ここからDB処理
     const postId = Number(id);
 
     if (!Number.isInteger(postId) || postId <= 0) {
