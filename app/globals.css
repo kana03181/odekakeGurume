@@ -183,4 +183,22 @@ body {
     @apply bg-[#FF9F43]/20;
   }
 
+  .mypage-post-edit-text{
+    @apply text-[#1F6E5D];
+  }
+
+  .mypage-post-edit-bg{
+    @apply bg-[#A3EED8];
+  }
+
+  .mypage-post-delete-text{
+    @apply text-[#BA1A1A];
+  }
+
+  .mypage-post-delete-bg{
+    @apply bg-[#F6CBCB];
+  }
+
+
+
 }

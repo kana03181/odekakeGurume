@@ -87,7 +87,7 @@ export default function Page() {
                   key={post.id}
                   className="w-full space-y-8 posts-detail-bg rounded-4xl shadow-[0_8px_30px_0_rgb(0_0_0_/_0.04)]"
                 >
-                  <Link href={ `/posts/${post.id}` }>
+                  <Link href={ `/mypage/${post.id}` }>
                     <div>
                       {post.postImages?.length > 0 && (
                         <div>
