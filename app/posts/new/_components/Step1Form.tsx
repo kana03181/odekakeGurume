@@ -3,7 +3,7 @@
 import { useFormContext } from "react-hook-form";
 import { ChangeEvent, useState } from "react";
 import { uploadImage } from "@/app/_libs/uploadImage";
-import { useStorageImageUrls } from "@/app/_utils/getStorageImageUrls";
+import { useSignedUrls } from "@/app/_hooks/useSignedUrls";
 import { type PostsForm } from "@/app/_libs/schemas/posts.schema";
 import { TextInput } from "@/app/_components/TextInput";
 import { ImageInput } from "@/app/_components/ImageInput";
@@ -45,13 +45,12 @@ export default function Step1Form({ onNext }: Props) {
   const MAX_POST_IMAGE_COUNT = 3;
 
   // 画像URL取得
-  const postsImageKeys = watch("postsImageUrl");
+  const postsImageKeys = watch("postsImageUrl") ?? [];
 
-  const postsImageUrls = useStorageImageUrls({
-    bucket: "posts_image",
-    imageKeys: postsImageKeys
-  });
-
+  const { signedUrls: postsImageUrls, loading: signingLoading } = useSignedUrls(
+    "posts_image",
+    postsImageKeys.slice(0, MAX_POST_IMAGE_COUNT)
+  );
 
   // 画像アップロード
   const handleImageChange = async (
@@ -69,7 +68,6 @@ export default function Step1Form({ onNext }: Props) {
         file,
         bucket:"posts_image",
       })
-      // console.log(imagePath);
 
 
       //画像表示用URLの読み込み中にする
@@ -185,8 +183,9 @@ export default function Step1Form({ onNext }: Props) {
           <p className='mb-4 text-sm font-medium text-primary'>写真を追加（最大3枚まで）</p>
             <div className='flex gap-3 items-center justify-between'>
             {Array.from({ length: MAX_POST_IMAGE_COUNT }).map((_, index) => {
-              const hasImage = Boolean(postsImageUrls[index]);
-              const imageLoading = loadingImages[index];
+              const imageUrl = postsImageUrls[index] ?? null;
+              const hasImage = Boolean(imageUrl);
+              const imageLoading = Boolean(loadingImages[index]) || Boolean((postsImageKeys[index]) && signingLoading);
 
                 return(
                   <Label key={index} className="w-[33.333333333333336%] cursor-pointer">
@@ -198,11 +197,11 @@ export default function Step1Form({ onNext }: Props) {
                         : "grid w-fit place-items-center gap-2 p-5 border-dashed rounded-[calc(24/16*1rem)] border-2 border-[#DAC2B1] overflow-hidden posts-image-bg-primary"
                       )}
                     >
-                      {hasImage ? (
+                      {hasImage && imageUrl ? (
                         <div className="relative w-full">
                           <Image
-                            src={postsImageUrls[index]}
-                            alt="お店の写真"
+                            src={imageUrl}
+                            alt={`お店の写真 ${index + 1}`}
                             width={200}
                             height={180}
                             className="w-full h-auto"

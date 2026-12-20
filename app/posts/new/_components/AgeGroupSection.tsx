@@ -9,9 +9,9 @@ import { Button } from "@/app/_components/Button";
 
 export const AgeGroupSection = () => {
   const {
-    reset,
     control,
     setValue,
+    getValues,
   } = useFormContext<PostsForm>();
 
 
@@ -23,14 +23,22 @@ export const AgeGroupSection = () => {
   useEffect(() => {
     if (!ageGroupOptions) return;
 
-    reset((prev) => ({
-      ...prev,
-      children: ageGroupOptions.map((option) => ({
-        ageGroup: option.value,
-        count: 0,
-      })),
-    }));
-  }, [ageGroupOptions, reset])
+    const currentChildren = getValues("children") ?? [];
+
+    const newChildren = ageGroupOptions.map((option) => ({
+      ageGroup: option.value,
+      count: currentChildren.find((child) => child.ageGroup === option.value)?.count ?? 0,
+    }))
+
+    setValue("children", newChildren);
+    // reset((prev) => ({
+    //   ...prev,
+    //   children: ageGroupOptions.map((option) => ({
+    //     ageGroup: option.value,
+    //     count: 0,
+    //   })),
+    // }));
+  }, [ageGroupOptions, getValues, setValue]);
 
   // React Hook Formのchildrenを監視
   const children = useWatch({

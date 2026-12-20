@@ -10,7 +10,6 @@ import { GetProfileResponse } from "@/app/api/profile/route";
 import { useSupabaseSession } from "@/app/_hooks/useSupabaseSession";
 import { useFetch } from "@/app/_hooks/useFetch";
 import { uploadImage } from "@/app/_libs/uploadImage";
-import { useStorageImageUrls } from "@/app/_utils/getStorageImageUrls";
 import { profileSchema, type ProfileForm } from "@/app/_libs/schemas/profile.schema";
 import { TextInput } from "@/app/_components/TextInput";
 import { ImageInput } from "@/app/_components/ImageInput";
@@ -63,15 +62,8 @@ export default function Page() {
     name:"children"
   })
 
-
   // 画像URL取得
   const profileThumbnailKey = watch("thumbnailUrl");
-
-  const profileThumbnailUrl = useStorageImageUrls({
-    bucket: "profile_thumbnail",
-    imageKeys: profileThumbnailKey ? [profileThumbnailKey] : [],
-  });
-
 
   // 画像アップロード
   const handleImageChange = async (

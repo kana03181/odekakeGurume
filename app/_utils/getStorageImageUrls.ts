@@ -5,7 +5,7 @@ type Props = {
   imageKeys: string[];
 };
 
-export const useStorageImageUrls = ({
+export const getStorageImageUrls = ({
   bucket,
   imageKeys
 }: Props) => {

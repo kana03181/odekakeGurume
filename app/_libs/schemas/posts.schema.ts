@@ -40,11 +40,14 @@ export const postsSchema = z.object({
 
   others: z.array(z.string()).optional(),
 
-  childFriendlyVote: z.enum(["true", "false"], {
+  childFriendlyVote: z.enum(["true", "false", ""], {
     error: "どちらかを選択してください。"
+  }).refine((value) => value !== "", {
+    message: "どちらかを選択してください。",
   }),
 
 });
 
 // 型を自動生成
-export type PostsForm = z.infer<typeof postsSchema>;
+export type PostsForm = z.input<typeof postsSchema>;
+export type ValidatedPostsForm = z.output<typeof postsSchema>;
