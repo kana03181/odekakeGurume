@@ -1,20 +1,23 @@
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { postsSchema, type PostsForm } from "@/app/_libs/schemas/posts.schema";
-import { useSupabaseSession } from "@/app/_hooks/useSupabaseSession";
-
+import { postsSchema, type PostsForm, type ValidatedPostsForm } from "@/app/_libs/schemas/posts.schema";
 
 export const usePostForm = () => {
-  const { token, isLoading: isSessionLoading } = useSupabaseSession()
-
-  const methods = useForm<PostsForm>({
+  const methods = useForm<PostsForm, unknown, ValidatedPostsForm>({
     mode: "onChange",
     defaultValues: {
       shopName: "",
+      prefecture: "",
+      visitedDate: "",
       comment: "",
       postsImageUrl: [],
+      usageScenes: "",
       children: [],
       rating: 0,
+      meals: [],
+      facilities: [],
+      others: [],
+      childFriendlyVote: "",
     },
     resolver: zodResolver(postsSchema),
   });
@@ -23,17 +26,16 @@ export const usePostForm = () => {
     control,
     setValue,
     watch,
-    reset,
     getValues,
   } = methods
 
   const children = useWatch({
     control,
-    name:"children"
+    name: "children"
   })
 
   const handleIncrease = (index: number) => {
-    const currentCount = children[index].count;
+    const currentCount = children?.[index]?.count ?? 0;
 
     setValue(
       `children.${index}.count`,
@@ -42,18 +44,18 @@ export const usePostForm = () => {
   };
 
   const handleDecrease = (index: number) => {
-    const currentCount = children[index].count;
+    const currentCount = children?.[index]?.count ?? 0;
 
     setValue(
       `children.${index}.count`,
-      Math.max( 0, currentCount - 1 )
+      Math.max(0, currentCount - 1)
     );
   };
 
-  const postsSubmit = async (data: PostsForm) => {
-    console.log(data);
-    console.log("送信完了");
-  }
+  // const postsSubmit = async (data: PostsForm) => {
+  //   console.log(data);
+  //   console.log("送信完了");
+  // }
 
   return {
     methods,
@@ -63,8 +65,5 @@ export const usePostForm = () => {
     getValues,
     handleIncrease,
     handleDecrease,
-    postsSubmit,
-  }
-
-
-}
+  };
+};

@@ -5,6 +5,7 @@ import { useSupabaseSession } from "@/app/_hooks/useSupabaseSession";
 import { FormProvider } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { PostsForm } from "@/app/_libs/schemas/posts.schema";
+import PostForm from "@/app/_components/PostForm";
 import Step1Form from "@/app/posts/new/_components/Step1Form"
 import Step2Form from "@/app/posts/new/_components/Step2Form"
 import { StepIndicator } from "@/app/posts/new/_components/StepIndicator"
@@ -76,20 +77,25 @@ export default function NewPostPage() {
   }
 
   return (
-    <FormProvider {...methods}>
-      <div className="flex items-center justify-center flex-col pt-60">
-        <h2 className="text-3xl font-medium">口コミ投稿</h2>
-        <StepIndicator step={step} />
-        <form onSubmit={methods.handleSubmit(postsSubmit)} className='space-y-8 w-full max-w-100'>
-          {step === 1 && (
-            <Step1Form onNext={() => setStep(2)}/>
-          )}
+    <PostForm
+      methods={methods}
+      onSubmit={postsSubmit}
+      mode="create"
+    />
+    // <FormProvider {...methods}>
+    //   <div className="flex items-center justify-center flex-col pt-60">
+    //     <h2 className="text-3xl font-medium">口コミ投稿</h2>
+    //     <StepIndicator step={step} />
+    //     <form onSubmit={methods.handleSubmit(postsSubmit)} className='space-y-8 w-full max-w-100'>
+    //       {step === 1 && (
+    //         <Step1Form onNext={() => setStep(2)}/>
+    //       )}
 
-          {step === 2 && (
-            <Step2Form onPrev={() => setStep(1)}/>
-          )}
-        </form>
-      </div>
-    </FormProvider>
+    //       {step === 2 && (
+    //         <Step2Form onPrev={() => setStep(1)}/>
+    //       )}
+    //     </form>
+    //   </div>
+    // </FormProvider>
   )
 }

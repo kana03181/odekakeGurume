@@ -14,9 +14,10 @@ import Image from "next/image";
 
 type Props = {
   onPrev: () => void;
+  mode: "create" | "edit";
 }
 
-export default function Step2Form({ onPrev }: Props) {
+export default function Step2Form({ onPrev, mode }: Props) {
   //RFHの設定
   const {
     register,
@@ -61,7 +62,9 @@ export default function Step2Form({ onPrev }: Props) {
             </div>
         </div>
       </div>
-      <Button type="submit" disabled={isSubmitting}>投稿する</Button>
+      <Button type="submit" disabled={isSubmitting}>
+        {mode === "create" ? "投稿する" : "保存する"}
+        </Button>
     </div>
   )
 }
